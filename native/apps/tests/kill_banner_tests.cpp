@@ -1,6 +1,7 @@
 #include "../client/kill_banner_fx.hpp"
 #include "../client/kill_banner_looks.hpp"
 #include "../client/kill_banner_umg.hpp"
+#include "../client/kill_feed_rules.hpp"
 #include "../client/kill_banner_wings.hpp"
 #include "av/core/kill_stage.hpp"
 
@@ -530,4 +531,16 @@ TEST_CASE("Twelve kills in a row never stay on the ace")
         REQUIRE(pose.visible);
         CHECK(pose.pips.size() == stage);
     }
+}
+
+TEST_CASE("Kill feed shortens long names on whole letters and lets rows leave")
+{
+    using namespace aimval::kill_feed;
+    CHECK(short_name("Reyna") == "Reyna");
+    CHECK(short_name("1234567890123456") == "1234567890123456");
+    CHECK(short_name("12345678901234567") == "123456789012345...");
+    CHECK(short_name("\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9", 3) == "\xc3\xa9\xc3\xa9...");
+    CHECK(presence(0) == 1.f);
+    CHECK(presence(lifetime - leave_seconds) == 1.f);
+    CHECK(presence(lifetime) == 0.f);
 }

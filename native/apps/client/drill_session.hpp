@@ -711,6 +711,9 @@ private:
     bool win_released_{}; // skin-finishers-v1: the last shot's button was let go
     PlayerDeath player_death_;
     std::vector<DrillKillEvent> kill_events_;
+    // kill-feed-v1: kills of the last seconds; Entry::age holds the kill's fx_time() until presentation().
+    std::vector<kill_feed::Entry> kill_feed_;
+    void add_to_kill_feed(const CombatParticipantReport& bot, bool by_player, bool headshot);
     std::vector<DrillBotDeath> bot_deaths_;
     double last_kill_time_{-1e9};
     // Skin state (av/core/skin_state.hpp): one random seed per round and the kill finisher trigger.

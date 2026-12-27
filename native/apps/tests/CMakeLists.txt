@@ -37,7 +37,7 @@ set_property(SOURCE sim_weapon_trace.cpp APPEND PROPERTY COMPILE_DEFINITIONS mai
 target_link_libraries(aimval_tests PRIVATE doctest::doctest av_sim av_core)
 target_include_directories(aimval_tests PRIVATE ../../engine/sim/src)
 if(NOT AIMVAL_HEADLESS)
-    target_sources(aimval_tests PRIVATE ui_rml_tests.cpp)
+    target_sources(aimval_tests PRIVATE ui_rml_tests.cpp round_hud_tests.cpp)
     target_link_libraries(aimval_tests PRIVATE av_ui)
     target_sources(aimval_tests PRIVATE
         ../../game/screens/i18n.cpp
